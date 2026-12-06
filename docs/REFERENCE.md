@@ -187,7 +187,7 @@ Pass any other `hbench run` flag through `args`, one argument per line:
 ## Security
 
 - **The install is checked.** The archive must match the release's `SHA256SUMS`, and `gh attestation verify`
-  checks that node-q/hbench's release workflow built it on a GitHub-hosted runner, from the tag. GitHub's
+  checks that Actuaria-io/hbench's release workflow built it on a GitHub-hosted runner, from the tag. GitHub's
   runners have `gh`; on a runner without it, `verify-provenance: auto` skips that check with a warning and
   `true` fails.
 - **Secrets stay out of the job directory.** hbench replaces the values of environment variables that look

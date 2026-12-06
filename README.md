@@ -16,7 +16,7 @@
 
 # hbench-action
 
-A GitHub Action for [hbench](https://github.com/node-q/hbench), the benchmark engine behind
+A GitHub Action for [hbench](https://github.com/Actuaria-io/hbench), the benchmark engine behind
 [Harness Playground](https://nodeq.tech), by node-q.
 
 Run coding agents (Claude Code, Codex, Gemini CLI and more) on benchmark tasks in your workflows, and see how
@@ -272,6 +272,6 @@ contributed.
 - Questions and help: [#support on Discord](https://discord.gg/5b6wCn5sEK)
 - New releases: [#announcements on Discord](https://discord.gg/dEvy6DCMTn)
 - Bugs and feature requests for the action: [GitHub issues](https://github.com/node-q/hbench-action/issues);
-  for hbench itself, [node-q/hbench's issues](https://github.com/node-q/hbench/issues)
+  for hbench itself, [Actuaria-io/hbench's issues](https://github.com/Actuaria-io/hbench/issues)
 - The full reference: [docs/REFERENCE.md](docs/REFERENCE.md)
 - Releasing: [docs/RELEASING.md](docs/RELEASING.md)
