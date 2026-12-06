@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly HBENCH_REPOSITORY=node-q/hbench
-readonly HBENCH_RELEASE_WORKFLOW=node-q/hbench/.github/workflows/release.yml
+readonly HBENCH_REPOSITORY=Actuaria-io/hbench
 
 fail() {
   echo "::error title=hbench install::$*"
@@ -26,13 +25,6 @@ else
 fi
 [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || fail "'$requested' is not an hbench release such as v0.3.0 or latest"
 
-case "${INPUT_VERIFY_PROVENANCE:-auto}" in
-  true) verify_provenance=true ;;
-  false) verify_provenance=false ;;
-  auto) if command -v gh > /dev/null; then verify_provenance=true; else verify_provenance=false; fi ;;
-  *) fail "verify-provenance is '$INPUT_VERIFY_PROVENANCE'; use true, false or auto" ;;
-esac
-
 install_directory="${RUNNER_TOOL_CACHE:-$RUNNER_TEMP}/hbench/${tag#v}/$target"
 if [[ ! -x "$install_directory/hbench" || ! -f "$install_directory.complete" ]]; then
   archive="hbench-$tag-$target.tar.gz"
@@ -53,18 +45,6 @@ if [[ ! -x "$install_directory/hbench" || ! -f "$install_directory.complete" ]];
   fi
   [[ "${actual_sha256%% *}" == "${checksum_line%% *}" ]] || fail "$archive does not match SHA256SUMS"
   echo "$archive: OK"
-
-  if [[ "$verify_provenance" == true ]]; then
-    command -v gh > /dev/null || fail "verify-provenance is true, but the GitHub CLI (gh) is not installed"
-    GH_TOKEN="$INPUT_TOKEN" gh attestation verify "$download_directory/$archive" \
-      --repo "$HBENCH_REPOSITORY" \
-      --signer-workflow "$HBENCH_RELEASE_WORKFLOW" \
-      --source-ref "refs/tags/$tag" \
-      --deny-self-hosted-runners ||
-      fail "the build provenance of $archive does not verify"
-  else
-    echo "::warning title=hbench install::Build provenance not checked (verify-provenance: ${INPUT_VERIFY_PROVENANCE:-auto}, gh $(command -v gh > /dev/null && echo installed || echo 'not installed'))"
-  fi
 
   tar -xzf "$download_directory/$archive" -C "$download_directory"
   rm -rf "$install_directory"

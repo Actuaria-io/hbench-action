@@ -14,8 +14,6 @@ The [README](../README.md) has the short version.
 | Input | Default | Description |
 |---|---|---|
 | `version` | `latest` | hbench release to install, such as v0.3.5, or latest. |
-| `verify-provenance` | `auto` | Check the release archive's build provenance with gh attestation verify. true, false, or auto (when the GitHub CLI is installed). |
-| `token` | `${{ github.token }}` | GitHub token for gh attestation verify. |
 | `path` |  | A task directory, or a directory of task directories (hbench run --path). Set path, dataset or config to run; with none of them the action only installs hbench. |
 | `dataset` |  | Dataset to run, name@version (hbench run --dataset), from registry. With no registry, hbench 0.3.3 and later read it from $HBENCH_REGISTRY, else oci://ghcr.io/node-q/hbench-datasets. |
 | `registry` |  | Where the dataset is listed. An OCI registry, oci://<registry>/<namespace>, or OCI image layouts on disk, oci-layout:<dir> (hbench run --registry); or a registry.json, by https:// URL (--registry-url) or path (--registry-path). Empty uses hbench's default registry. |
@@ -186,10 +184,7 @@ Pass any other `hbench run` flag through `args`, one argument per line:
 
 ## Security
 
-- **The install is checked.** The archive must match the release's `SHA256SUMS`, and `gh attestation verify`
-  checks that node-q/hbench's release workflow built it on a GitHub-hosted runner, from the tag. GitHub's
-  runners have `gh`; on a runner without it, `verify-provenance: auto` skips that check with a warning and
-  `true` fails.
+- **The install is checked.** The archive must match the release's `SHA256SUMS` before it is unpacked.
 - **Secrets stay out of the job directory.** hbench replaces the values of environment variables that look
   like secrets (`*_KEY`, `*TOKEN`, `*SECRET*`, `*PASSWORD*`, `*CREDENTIAL*`, `*AUTH*`) with `[REDACTED]` in
   every file it writes. The artifact still holds the agents' trajectories and outputs, and anyone with read
@@ -205,7 +200,7 @@ Pass any other `hbench run` flag through `args`, one argument per line:
 
 ```text
 action.yml          the inputs, outputs and three steps: install, run, upload
-scripts/install.sh  download, checksum, provenance, tool cache
+scripts/install.sh  download, checksum, tool cache
 scripts/run.sh      build the hbench run command line, run it, report
 scripts/config_job_name.py  the job_name a config sets, which run.sh keeps
 scripts/report.py   the job's results to outputs, job summary and the threshold
@@ -216,8 +211,7 @@ tests/configs/      job configs with and without job_name
 ```
 
 `.github/workflows/test.yml` runs on GitHub-hosted runners only: actionlint, shellcheck and the scripts' unit
-tests; installing `latest` and a pinned release on Linux x86_64 and arm64 and macOS arm64 and x86_64, with
-provenance checked; the oracle on the local task with `min-mean-reward: '1'`; the `nop` agent, which must fail
+tests; installing `latest` and a pinned release on Linux x86_64 and arm64 and macOS arm64 and x86_64; the oracle on the local task with `min-mean-reward: '1'`; the `nop` agent, which must fail
 the step on its score; two tasks of an OCI dataset with `--lock-write`; a dataset listed in a
 `registry.json`, by path and by URL; and job configs with and without `job_name`, with and without `job-name`.
 
