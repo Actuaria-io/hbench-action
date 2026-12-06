@@ -83,7 +83,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: node-q/hbench-action@v1
+      - uses: Actuaria-io/hbench-action@v1
         with:
           path: tasks
           n-concurrent: '4'
@@ -100,7 +100,7 @@ jobs:
       matrix:
         model: [anthropic/claude-opus-5-5, openai/gpt-5]
     steps:
-      - uses: node-q/hbench-action@v1
+      - uses: Actuaria-io/hbench-action@v1
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -118,7 +118,7 @@ Run the same bytes every time: record the dataset's manifest digest once with `-
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: node-q/hbench-action@v1
+- uses: Actuaria-io/hbench-action@v1
   with:
     dataset: terminal-bench@2.0.1
     registry: oci://ghcr.io/node-q/hbench-datasets
@@ -130,7 +130,7 @@ Run a dataset listed in a `registry.json`, by path or by https:// URL. A task wi
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: node-q/hbench-action@v1
+- uses: Actuaria-io/hbench-action@v1
   with:
     dataset: my-tasks@1.0
     registry: registry.json   # or https://raw.githubusercontent.com/you/tasks/<commit>/registry.json
@@ -141,7 +141,7 @@ sets:
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: node-q/hbench-action@v1
+- uses: Actuaria-io/hbench-action@v1
   env:
     DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
   with:
@@ -159,7 +159,7 @@ spec refuses one that differs. `--job-name` in `args` is refused; set `job-name`
 Install only, then call hbench yourself:
 
 ```yaml
-- uses: node-q/hbench-action@v1
+- uses: Actuaria-io/hbench-action@v1
   id: hbench
   with:
     version: v0.3.5
@@ -173,7 +173,7 @@ key.
 Pass any other `hbench run` flag through `args`, one argument per line:
 
 ```yaml
-- uses: node-q/hbench-action@v1
+- uses: Actuaria-io/hbench-action@v1
   with:
     path: tasks
     args: |
@@ -194,7 +194,7 @@ Pass any other `hbench run` flag through `args`, one argument per line:
 - **Pull requests from forks get no secrets.** Don't work around that with `pull_request_target`: it would run
   the fork's tasks with your keys.
 - Pin the action to a full commit SHA for the strictest supply chain, as with any action:
-  `uses: node-q/hbench-action@<sha> # v1.0.0`.
+  `uses: Actuaria-io/hbench-action@<sha> # v1.0.0`.
 
 ## Development
 
