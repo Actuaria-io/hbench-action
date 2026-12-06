@@ -13,7 +13,7 @@ For maintainers.
 3. Create the GitHub release from the tag, with the changes since the last one:
 
    ```bash
-   gh release create v1.0.1 --repo node-q/hbench-action --generate-notes
+   gh release create v1.0.1 --repo Actuaria-io/hbench-action --generate-notes
    ```
 
    To list a release in GitHub Marketplace, edit it on GitHub and tick **Publish this Action to the GitHub

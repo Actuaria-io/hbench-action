@@ -16,7 +16,7 @@
 
 # hbench-action
 
-A GitHub Action for [hbench](https://github.com/node-q/hbench), the benchmark engine behind
+A GitHub Action for [hbench](https://github.com/Actuaria-io/hbench), the benchmark engine behind
 [Harness Playground](https://nodeq.tech), by node-q.
 
 Run coding agents (Claude Code, Codex, Gemini CLI and more) on benchmark tasks in your workflows, and see how
@@ -35,7 +35,7 @@ many they solve in the job summary.
 You need a Linux runner with Docker. GitHub's `ubuntu-*` runners have it.
 
 ```yaml
-- uses: node-q/hbench-action@v1
+- uses: Actuaria-io/hbench-action@v1
 ```
 
 The action installs hbench and checks its checksum and build provenance before it runs.
@@ -53,7 +53,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: node-q/hbench-action@v1
+      - uses: Actuaria-io/hbench-action@v1
         with:
           path: tasks
           min-mean-reward: 1
@@ -62,7 +62,7 @@ jobs:
 To run Claude Code instead, add your Anthropic key as a repository secret and pass it in `env`:
 
 ```yaml
-      - uses: node-q/hbench-action@v1
+      - uses: Actuaria-io/hbench-action@v1
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         with:
@@ -96,7 +96,7 @@ For hbench itself, the docs are at [nodeq.tech/docs](https://nodeq.tech/docs):
 ## Usage
 
 ```yaml
-- uses: node-q/hbench-action@v1
+- uses: Actuaria-io/hbench-action@v1
   with:
     # What to run: one of these
     path: tasks                                   # a local task, or a folder of tasks
@@ -150,7 +150,7 @@ Run one of its datasets by the file's path, or by its https:// URL:
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: node-q/hbench-action@v1
+- uses: Actuaria-io/hbench-action@v1
   with:
     dataset: my-tasks@1.0
     registry: registry.json       # or https://raw.githubusercontent.com/you/tasks/<commit>/registry.json
@@ -266,12 +266,12 @@ Apache-2.0. See [LICENSE](LICENSE).
 ## Contributors and contact
 
 hbench-action is built and maintained by [node-q](https://nodeq.tech). See the
-[contributors graph](https://github.com/node-q/hbench-action/graphs/contributors) for everyone who has
+[contributors graph](https://github.com/Actuaria-io/hbench-action/graphs/contributors) for everyone who has
 contributed.
 
 - Questions and help: [#support on Discord](https://discord.gg/5b6wCn5sEK)
 - New releases: [#announcements on Discord](https://discord.gg/dEvy6DCMTn)
-- Bugs and feature requests for the action: [GitHub issues](https://github.com/node-q/hbench-action/issues);
-  for hbench itself, [node-q/hbench's issues](https://github.com/node-q/hbench/issues)
+- Bugs and feature requests for the action: [GitHub issues](https://github.com/Actuaria-io/hbench-action/issues);
+  for hbench itself, [Actuaria-io/hbench's issues](https://github.com/Actuaria-io/hbench/issues)
 - The full reference: [docs/REFERENCE.md](docs/REFERENCE.md)
 - Releasing: [docs/RELEASING.md](docs/RELEASING.md)
