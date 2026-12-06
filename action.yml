@@ -10,12 +10,6 @@ inputs:
   version:
     description: hbench release to install, such as v0.3.5, or latest.
     default: latest
-  verify-provenance:
-    description: Check the release archive's build provenance with gh attestation verify. true, false, or auto (when the GitHub CLI is installed).
-    default: auto
-  token:
-    description: GitHub token for gh attestation verify.
-    default: ${{ github.token }}
   path:
     description: A task directory, or a directory of task directories (hbench run --path). Set path, dataset or config to run; with none of them the action only installs hbench.
     default: ''
@@ -120,8 +114,6 @@ runs:
       shell: bash
       env:
         INPUT_VERSION: ${{ inputs.version }}
-        INPUT_VERIFY_PROVENANCE: ${{ inputs.verify-provenance }}
-        INPUT_TOKEN: ${{ inputs.token }}
       run: '"$GITHUB_ACTION_PATH/scripts/install.sh"'
 
     - name: Run hbench

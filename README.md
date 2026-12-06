@@ -38,7 +38,7 @@ You need a Linux runner with Docker. GitHub's `ubuntu-*` runners have it.
 - uses: node-q/hbench-action@v1
 ```
 
-The action installs hbench and checks its checksum and build provenance before it runs.
+The action installs hbench and checks it against the release's `SHA256SUMS` before it runs.
 
 ## Quick start
 
